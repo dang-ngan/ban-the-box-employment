@@ -1,57 +1,53 @@
-# The Impact of "Ban the Box" Policies on Employment Across Demographic Groups in the U.S.
+# The Impact of Ban the Box Policies on Employment in the U.S.
 
-## Overview
-This project estimates how **"Ban the Box" (BTB)** legislation, specifically the **2018 California Fair Chance Act**, affected employment of low-skilled workers.
+This project looks at whether California's Ban the Box law changed employment, and whether the effect was the same for different racial and gender groups.
 
-Using a **difference-in-differences (DiD)** design, it compares employment in California (treatment) with Texas (control) across racial and gender groups. The question: does removing criminal-history questions from job applications lower barriers for marginalised groups, or does it lead to **statistical discrimination**, where employers guess at criminal records from race or gender instead?
+Ban the Box laws stop employers from asking about criminal history on job applications. The idea is to give people with a record a fairer chance at getting hired. Earlier research suggests, however, that some employers react by guessing who might have a record based on race, which could end up hurting the groups the policy was meant to help. This project tests whether that happened in California.
 
-## Key findings
-Effects on the probability of being employed (linear probability model, so coefficients are in **percentage points**):
+California's law for private employers took effect in January 2018. Texas, which had no similar law, is used as the comparison state.
 
-| Group | Coefficient (β) | Effect | Std. error |
-| :--- | :---: | :---: | :---: |
-| Full population | 0.012 | +1.2 pp | 0.000 |
-| Non-college (main sample) | 0.001 | +0.1 pp | 0.000 |
-| Black, non-college | −0.087 | −8.7 pp | 0.019 |
-| White, non-college | 0.013 | +1.3 pp | 0.000 |
-| Other races, non-college | −0.029 | −2.9 pp | 0.006 |
+## Data
+
+The data come from the Current Population Survey (CPS) for 2016 to 2019 and cover California and Texas. The main analysis focuses on people without a college degree, since they are the group most likely to be affected by the policy.
+
+The cleaned dataset is available [here](https://drive.google.com/file/d/1FJimrBdBHSqsUEpC2v1ai_sC_EpuqYtF/view).
+
+## Method
+
+The project uses a difference-in-differences design. It compares how employment changed in California after 2018 with how it changed in Texas over the same period. The model is a linear probability model estimated with weighted least squares using the CPS survey weights, with state and quarter fixed effects and standard errors clustered by state.
+
+Because the outcome is whether a person is employed or not, each coefficient can be read as a change in the probability of being employed, in percentage points.
+
+## Results
+
+| Group | Coefficient | Effect | Std. error | Observations |
+| :--- | :---: | :---: | :---: | :---: |
+| Full population | 0.012 | +1.2 pp | 0.000 | 346,990 |
+| Non-college | 0.001 | +0.1 pp | 0.000 | 128,520 |
+| Black, non-college | −0.087 | −8.7 pp | 0.019 | 8,683 |
+| White, non-college | 0.013 | +1.3 pp | 0.000 | 107,447 |
+| Other races, non-college | −0.029 | −2.9 pp | 0.006 | 12,390 |
 
 ![Employment trends, California vs Texas](employment_trends.png)
 
+Across the whole population, the policy is linked to a 1.2 percentage point rise in employment. For people without a college degree, the effect is close to zero.
+
+The results look quite different by race. Among non-college workers, employment fell by 8.7 percentage points for Black workers and by 2.9 percentage points for workers of other races, while it rose by 1.3 percentage points for White workers. This fits the idea of statistical discrimination. When employers can no longer ask about criminal records directly, some may use race as a rough signal instead.
+
 ![Effects by race](effects_by_race.png)
 
-- **Overall:** a small positive effect (+1.2 pp), which almost vanishes for workers without a degree (+0.1 pp).
-- **By race:** employment fell for Black workers and rose slightly for White workers, a pattern consistent with statistical discrimination, where employers use race as a proxy for criminal records.
-- **By gender:** the original analysis found +11.4 pp for men and −12.7 pp for women. On review, these come from a single model in which the male and female interaction terms overlap with the main policy term, so they are likely not separately identified. I treat them as unreliable until re-estimated on separate samples.
+The original analysis also estimated effects by gender, with +11.4 percentage points for men and −12.7 for women. Looking back at the regression output, both estimates come from the same model and have standard errors of zero, which suggests the two terms could not be separated properly. I have left them out of the table above until they can be re-estimated on separate samples.
 
 ## Limitations
-- **Only two states.** Standard errors are clustered by state, and with two clusters they understate uncertainty, so the p-values should be read with caution. A next step is wild-bootstrap inference or adding more control states.
-- **Parallel trends.** The design assumes California and Texas would have moved together without the policy. An event-study with California-specific pre-period terms would test this directly.
-- **No criminal-record data.** The CPS does not record criminal histories, so effects are measured for demographic groups, not for people with records.
-- **Short window.** Only two years after the policy, and other California-specific changes in 2018 could also play a role.
 
-## Data
-- **Source:** Current Population Survey via [IPUMS CPS](https://cps.ipums.org/cps/)
-- **Sample:** non-college-educated adults aged 25–54, 2016 Q1 – 2019 Q4
-- **Raw data:** too large for GitHub. Download it [here](https://drive.google.com/file/d/1hLCHJKpVdDVQc4wInAudFaI0V5zszkpe/view?usp=sharing) and save it in the project folder as `data_ban_the_box.csv`.
+There are only two states in the analysis. Clustering standard errors with two clusters tends to understate uncertainty, so the significance levels should be read with caution. Adding more control states or using a wild bootstrap would make the inference more reliable.
 
-## Files
-| File | Contents |
-| :--- | :--- |
-| [Ban_the_Box_Impact.ipynb](Ban_the_Box_Impact.ipynb) | Data cleaning, regressions and charts |
-| `results_data.zip` | All regression outputs as CSV |
-| `tableau_results_subgroup_did.csv` | Results for the main sample |
-| `tableau_results_racial_impact.csv` | Results by race |
-| `tableau_results_gender_impact.csv` | Results by gender |
-| `tableau_results_full_did.csv` | Results from the full model |
+The design assumes that employment in California and Texas would have moved in the same way without the policy. A test of the quarters before 2018 shows significant differences in some of them, so this assumption may not fully hold.
 
-## How to reproduce
-1. Clone the repository:
-   `git clone https://github.com/dang-ngan/ban-the-box-employment.git`
-2. Install `pandas`, `statsmodels`, `matplotlib` and `seaborn`.
-3. Download the raw data (see above) into the project folder.
-4. Unzip `results_data.zip` for the regression tables.
-5. Run the notebook from top to bottom.
+The CPS does not record criminal history, so the results describe effects on demographic groups rather than on people who actually have a record.
 
-## Author
-Vu Tuyet Ngan Dang
+The period after the policy is only two years long, and other changes in California around 2018 could also affect the results.
+
+---
+
+Course project for Econometrics II at Aalto University.
