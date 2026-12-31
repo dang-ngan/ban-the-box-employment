@@ -6,6 +6,8 @@ This project estimates how **"Ban the Box" (BTB)** legislation, specifically the
 Using a **difference-in-differences (DiD)** design, it compares employment in California (treatment) with Texas (control) across racial and gender groups. The question: does removing criminal-history questions from job applications lower barriers for marginalised groups, or does it lead to **statistical discrimination**, where employers guess at criminal records from race or gender instead?
 
 ## Key findings
+![Employment trends, California vs Texas](employment_trends.png)
+
 Effects on the probability of being employed (linear probability model, so coefficients are in **percentage points**):
 
 | Group | Coefficient (β) | Effect | Significance |
@@ -15,6 +17,8 @@ Effects on the probability of being employed (linear probability model, so coeff
 | White workers | 0.0226 | +2.26 pp | p < 0.01 |
 | Male workers | 0.1104 | +11.04 pp | p < 0.01 |
 | Female workers | −0.1107 | −11.07 pp | p < 0.01 |
+
+![Effects by race](effects_by_race.png)
 
 - **Overall:** a very small positive effect for non-college workers as a whole.
 - **By race:** employment rose for White workers and fell for Black workers, a pattern consistent with statistical discrimination.
