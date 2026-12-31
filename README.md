@@ -57,5 +57,5 @@ $$Employed_{it} = \alpha + \beta(Treat_{i} \times Post_{t}) + \gamma X_{it} + \d
 4. Unzip `results_data.zip` for the regression tables.
 5. Run the notebook from top to bottom.
 
-## Authors
+## Author
 Vu Tuyet Ngan Dang
